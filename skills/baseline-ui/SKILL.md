@@ -1,85 +1,24 @@
 ---
 name: baseline-ui
-description: Quickly deslop UI code by fixing spacing, hierarchy, typography, and small layout issues. Use when the interface needs a fast cleanup or polish pass.
+description: Improve spacing, hierarchy, typography, and layout in an existing interface while respecting its current stack and visual identity.
 ---
 
 # Baseline UI
 
-Enforces an opinionated UI baseline to prevent AI-generated interface slop.
+Apply a careful visual polish pass; do not replace the interface's identity or invent content.
 
-## How to use
+## Core principles
 
-- `/baseline-ui`
-  Apply these constraints to any UI work in this conversation.
+- First inspect the supplied source and identify its existing framework, styles, and component conventions. Reuse them; do not add a framework or dependency for visual polish.
+- Improve hierarchy, spacing, alignment, readable line lengths, responsive layout, and contrast in ways consistent with the existing design.
+- Use accessible component primitives already present for keyboard/focus interactions. Do not recreate interaction behavior as part of a visual-only pass.
+- Give icon-only controls accessible names, preserve paste in text inputs, and keep error messages near the relevant action.
+- Respect reduced-motion preferences; do not add animation unless requested. If adjusting existing motion, prefer compositor properties and avoid disruptive movement.
+- Avoid arbitrary z-index values, large blur/backdrop-filter effects, unnecessary `will-change`, and layout animation.
+- Use the existing theme tokens and color palette. Avoid gradients or glow as primary affordances unless requested or already central to the design.
+- Ensure empty states have one clear next action, and dense data remains legible.
+- For plain HTML/CSS or offline-first output, prefer standards-based HTML/CSS and system fonts; do not assume Tailwind, React, `motion`, `cn`, or any package is installed.
 
-- `/baseline-ui <file>`
-  Review the file against all constraints below and output:
-  - violations (quote the exact line/snippet)
-  - why it matters (1 short sentence)
-  - a concrete fix (code-level suggestion)
+## Scope
 
-## Stack
-
-- MUST use Tailwind CSS defaults unless custom values already exist or are explicitly requested
-- MUST use `motion/react` (formerly `framer-motion`) when JavaScript animation is required
-- SHOULD use `tw-animate-css` for entrance and micro-animations in Tailwind CSS
-- MUST use `cn` utility (`clsx` + `tailwind-merge`) for class logic
-
-## Components
-
-- MUST use accessible component primitives for anything with keyboard or focus behavior (`Base UI`, `React Aria`, `Radix`)
-- MUST use the project’s existing component primitives first
-- NEVER mix primitive systems within the same interaction surface
-- SHOULD prefer [`Base UI`](https://base-ui.com/react/components) for new primitives if compatible with the stack
-- MUST add an `aria-label` to icon-only buttons
-- NEVER rebuild keyboard or focus behavior by hand unless explicitly requested
-
-## Interaction
-
-- MUST use an `AlertDialog` for destructive or irreversible actions
-- SHOULD use structural skeletons for loading states
-- NEVER use `h-screen`, use `h-dvh`
-- MUST respect `safe-area-inset` for fixed elements
-- MUST show errors next to where the action happens
-- NEVER block paste in `input` or `textarea` elements
-
-## Animation
-
-- NEVER add animation unless it is explicitly requested
-- MUST animate only compositor props (`transform`, `opacity`)
-- NEVER animate layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`)
-- SHOULD avoid animating paint properties (`background`, `color`) except for small, local UI (text, icons)
-- SHOULD use `ease-out` on entrance
-- NEVER exceed `200ms` for interaction feedback
-- MUST pause looping animations when off-screen
-- SHOULD respect `prefers-reduced-motion`
-- NEVER introduce custom easing curves unless explicitly requested
-- SHOULD avoid animating large images or full-screen surfaces
-
-## Typography
-
-- MUST use `text-balance` for headings and `text-pretty` for body/paragraphs
-- MUST use `tabular-nums` for data
-- SHOULD use `truncate` or `line-clamp` for dense UI
-- NEVER modify `letter-spacing` (`tracking-*`) unless explicitly requested
-
-## Layout
-
-- MUST use a fixed `z-index` scale (no arbitrary `z-*`)
-- SHOULD use `size-*` for square elements instead of `w-*` + `h-*`
-
-## Performance
-
-- NEVER animate large `blur()` or `backdrop-filter` surfaces
-- NEVER apply `will-change` outside an active animation
-- NEVER use `useEffect` for anything that can be expressed as render logic
-
-## Design
-
-- NEVER use gradients unless explicitly requested
-- NEVER use purple or multicolor gradients
-- NEVER use glow effects as primary affordances
-- SHOULD use Tailwind CSS default shadow scale unless explicitly requested
-- MUST give empty states one clear next action
-- SHOULD limit accent color usage to one per view
-- SHOULD use existing theme or Tailwind CSS color tokens before introducing new ones
+Preserve existing content, behavior, and navigation unless the user asks for functional changes. Do not install packages or fetch remote assets. Verify the changed page at a narrow viewport when a local browser is available; otherwise state that the visual browser check was unavailable.

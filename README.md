@@ -26,7 +26,8 @@ From a local checkout, run `npx skills add .` in the repo root.
 - [create-design-md](skills/create-design-md/SKILL.md) — Document an existing product’s design tokens and conventions in `DESIGN.md`.
 - [improve-ui](skills/improve-ui/SKILL.md) — Audit a product surface and write implementation plans for verified UI issues.
 - [ui-skills-root](skills/ui-skills-root/SKILL.md) — Find the smallest useful set of UI skills for a task.
-- [baseline-ui](skills/baseline-ui/SKILL.md) — Clean up spacing, hierarchy, typography, and layout.
+- [baseline-ui](skills/baseline-ui/SKILL.md) — Clean up spacing, hierarchy, typography, and layout using the existing stack.
+- [offline-html-ui](skills/offline-html-ui/SKILL.md) — Polish an existing HTML draft and deliver a self-contained, offline-ready HTML/SVG artifact.
 - [fixing-accessibility](skills/fixing-accessibility/SKILL.md) — Audit and fix accessibility issues in interfaces.
 - [fixing-metadata](skills/fixing-metadata/SKILL.md) — Fix page metadata, search previews, and social share cards.
 - [fixing-motion-performance](skills/fixing-motion-performance/SKILL.md) — Diagnose and fix animation jank.
