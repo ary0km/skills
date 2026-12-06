@@ -17,6 +17,7 @@ def main() -> None:
     skill_files = sorted(SKILLS.glob("*/SKILL.md"))
     if not skill_files:
         fail(f"no skills/*/SKILL.md files found under {SKILLS}")
+
     errors = []
     for path in skill_files:
         text = path.read_text(encoding="utf-8")
@@ -24,21 +25,39 @@ def main() -> None:
         if not match:
             errors.append(f"{path.relative_to(ROOT)}: missing YAML frontmatter block")
             continue
+
+        lines = match.group(1).splitlines()
         fields = {}
-        for line in match.group(1).splitlines():
+        for index, line in enumerate(lines):
             item = re.match(r"^(name|description):\s*(.*?)\s*$", line)
-            if item:
-                value = item.group(2).strip()
-                if value.startswith(("'", '\"')) and value.endswith(("'", '\"')) and len(value) >= 2:
-                    value = value[1:-1].strip()
-                fields[item.group(1)] = value
+            if not item:
+                continue
+            key, value = item.groups()
+            value = value.strip()
+            if value in (">", "|", ">-", "|-", ">+", "|+"):
+                block = []
+                for continuation in lines[index + 1:]:
+                    if continuation.startswith((" ", "\t")):
+                        block.append(continuation.strip())
+                    elif not continuation:
+                        continue
+                    else:
+                        break
+                value = " ".join(part for part in block if part).strip()
+            elif len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+                value = value[1:-1].strip()
+            if key in fields:
+                errors.append(f"{path.relative_to(ROOT)}: duplicate frontmatter `{key}`")
+            fields[key] = value
+
         for required in ("name", "description"):
             if not fields.get(required):
                 errors.append(f"{path.relative_to(ROOT)}: required frontmatter `{required}` is missing or empty")
         if fields.get("name") and fields["name"] != path.parent.name:
             errors.append(f"{path.relative_to(ROOT)}: name `{fields['name']}` does not match directory `{path.parent.name}`")
+
     if errors:
-        fail("\\n".join(errors))
+        fail("\n".join(errors))
     print(f"PASS: validated name and description frontmatter in {len(skill_files)} skill files")
 
 
